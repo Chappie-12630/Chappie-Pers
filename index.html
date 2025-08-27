@@ -1,0 +1,662 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2580
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset0 AppleColorEmoji;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww28600\viewh14700\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="es">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Control Financiero Personal</title>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>\
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">\
+    <style>\
+        .gradient-bg \{\
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
+        \}\
+        .card-hover \{\
+            transition: transform 0.3s ease, box-shadow 0.3s ease;\
+        \}\
+        .card-hover:hover \{\
+            transform: translateY(-5px);\
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);\
+        \}\
+        .progress-gradient \{\
+            background: linear-gradient(90deg, #10b981 0%, #3b82f6 50%, #8b5cf6 100%);\
+        \}\
+        .transaction-item \{\
+            transition: background-color 0.2s ease;\
+        \}\
+        .transaction-item:hover \{\
+            background-color: #f8fafc;\
+        \}\
+    </style>\
+</head>\
+<body class="bg-gray-50 min-h-screen">\
+    <div class="gradient-bg text-white">\
+        <div class="container mx-auto px-4 py-8">\
+            <div class="flex items-center justify-between">\
+                <h1 class="text-3xl md:text-4xl font-bold">
+\f1 \uc0\u55357 \u56496 
+\f0  Control Financiero Personal</h1>\
+                <div class="flex items-center space-x-2">\
+                    <span id="current-date" class="text-sm bg-white/20 px-3 py-1 rounded-full"></span>\
+                </div>\
+            </div>\
+            <p class="mt-2 text-white/90">Toma el control de tu dinero con esta herramienta simple y poderosa</p>\
+        </div>\
+    </div>\
+\
+    <div class="container mx-auto px-4 py-8">\
+        <!-- Resumen Financiero -->\
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">\
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">\
+                <div class="flex items-center justify-between">\
+                    <div>\
+                        <p class="text-gray-600 text-sm">Ingresos Totales</p>\
+                        <h2 class="text-2xl font-bold text-green-600" id="total-income">$0.00</h2>\
+                    </div>\
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">\
+                        <i class="fas fa-money-bill-wave text-green-600 text-xl"></i>\
+                    </div>\
+                </div>\
+                <div class="mt-4">\
+                    <p class="text-sm text-gray-500">Este mes</p>\
+                </div>\
+            </div>\
+\
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">\
+                <div class="flex items-center justify-between">\
+                    <div>\
+                        <p class="text-gray-600 text-sm">Gastos Totales</p>\
+                        <h2 class="text-2xl font-bold text-red-600" id="total-expenses">$0.00</h2>\
+                    </div>\
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">\
+                        <i class="fas fa-shopping-cart text-red-600 text-xl"></i>\
+                    </div>\
+                </div>\
+                <div class="mt-4">\
+                    <p class="text-sm text-gray-500">Este mes</p>\
+                </div>\
+            </div>\
+\
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">\
+                <div class="flex items-center justify-between">\
+                    <div>\
+                        <p class="text-gray-600 text-sm">Balance Total</p>\
+                        <h2 class="text-2xl font-bold text-blue-600" id="total-balance">$0.00</h2>\
+                    </div>\
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">\
+                        <i class="fas fa-chart-line text-blue-600 text-xl"></i>\
+                    </div>\
+                </div>\
+                <div class="mt-4">\
+                    <p class="text-sm text-gray-500">Disponible</p>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Formulario de Transacciones -->\
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">\
+            <div class="bg-white rounded-xl shadow-md p-6">\
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">
+\f1 \uc0\u10133 
+\f0  Nueva Transacci\'f3n</h3>\
+                <form id="transaction-form" class="space-y-4">\
+                    <div>\
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Tipo</label>\
+                        <div class="flex space-x-2">\
+                            <button type="button" class="flex-1 py-2 px-4 rounded-lg border border-gray-300 bg-white text-gray-700" onclick="setTransactionType('ingreso')">\
+                                Ingreso\
+                            </button>\
+                            <button type="button" class="flex-1 py-2 px-4 rounded-lg border border-gray-300 bg-white text-gray-700" onclick="setTransactionType('gasto')">\
+                                Gasto\
+                            </button>\
+                        </div>\
+                    </div>\
+\
+                    <div>\
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Categor\'eda</label>\
+                        <select id="category" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">\
+                            <option value="">Selecciona una categor\'eda</option>\
+                            <optgroup label="Ingresos">\
+                                <option value="salario">Salario</option>\
+                                <option value="freelance">Freelance</option>\
+                                <option value="inversiones">Inversiones</option>\
+                                <option value="otros_ingresos">Otros ingresos</option>\
+                            </optgroup>\
+                            <optgroup label="Gastos">\
+                                <option value="alimentacion">Alimentaci\'f3n</option>\
+                                <option value="transporte">Transporte</option>\
+                                <option value="vivienda">Vivienda</option>\
+                                <option value="entretenimiento">Entretenimiento</option>\
+                                <option value="salud">Salud</option>\
+                                <option value="educacion">Educaci\'f3n</option>\
+                                <option value="otros_gastos">Otros gastos</option>\
+                            </optgroup>\
+                        </select>\
+                    </div>\
+\
+                    <div>\
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Descripci\'f3n</label>\
+                        <input type="text" id="description" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Ej: Pago de n\'f3mina">\
+                    </div>\
+\
+                    <div>\
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Monto</label>\
+                        <input type="number" id="amount" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="0.00" step="0.01">\
+                    </div>\
+\
+                    <div>\
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Fecha</label>\
+                        <input type="date" id="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">\
+                    </div>\
+\
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-200 font-semibold">\
+                        Agregar Transacci\'f3n\
+                    </button>\
+                </form>\
+            </div>\
+\
+            <!-- Gr\'e1fico de Resumen -->\
+            <div class="bg-white rounded-xl shadow-md p-6">\
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">
+\f1 \uc0\u55357 \u56522 
+\f0  Resumen Visual</h3>\
+                <div class="h-64">\
+                    <canvas id="finance-chart"></canvas>\
+                </div>\
+                <div class="mt-6 space-y-3">\
+                    <div>\
+                        <div class="flex justify-between text-sm mb-1">\
+                            <span>Ingresos vs Gastos</span>\
+                            <span id="ratio-text">Ratio: 0%</span>\
+                        </div>\
+                        <div class="w-full bg-gray-200 rounded-full h-2">\
+                            <div id="progress-bar" class="progress-gradient h-2 rounded-full transition-all duration-500" style="width: 0%"></div>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Lista de Transacciones -->\
+        <div class="bg-white rounded-xl shadow-md p-6">\
+            <div class="flex justify-between items-center mb-6">\
+                <h3 class="text-xl font-semibold text-gray-800">
+\f1 \uc0\u55357 \u56523 
+\f0  Historial de Transacciones</h3>\
+                <div class="flex space-x-2">\
+                    <select id="filter-category" class="px-3 py-2 border border-gray-300 rounded-lg text-sm">\
+                        <option value="">Todas las categor\'edas</option>\
+                        <optgroup label="Ingresos">\
+                            <option value="salario">Salario</option>\
+                            <option value="freelance">Freelance</option>\
+                            <option value="inversiones">Inversiones</option>\
+                            <option value="otros_ingresos">Otros ingresos</option>\
+                        </optgroup>\
+                        <optgroup label="Gastos">\
+                            <option value="alimentacion">Alimentaci\'f3n</option>\
+                            <option value="transporte">Transporte</option>\
+                            <option value="vivienda">Vivienda</option>\
+                            <option value="entretenimiento">Entretenimiento</option>\
+                            <option value="salud">Salud</option>\
+                            <option value="educacion">Educaci\'f3n</option>\
+                            <option value="otros_gastos">Otros gastos</option>\
+                        </optgroup>\
+                    </select>\
+                    <select id="filter-type" class="px-3 py-2 border border-gray-300 rounded-lg text-sm">\
+                        <option value="">Todos los tipos</option>\
+                        <option value="ingreso">Ingresos</option>\
+                        <option value="gasto">Gastos</option>\
+                    </select>\
+                </div>\
+            </div>\
+\
+            <div class="overflow-x-auto">\
+                <table class="w-full">\
+                    <thead>\
+                        <tr class="border-b border-gray-200">\
+                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">Fecha</th>\
+                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">Descripci\'f3n</th>\
+                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">Categor\'eda</th>\
+                            <th class="text-right py-3 px-4 text-sm font-semibold text-gray-600">Monto</th>\
+                            <th class="text-center py-3 px-4 text-sm font-semibold text-gray-600">Acciones</th>\
+                        </tr>\
+                    </thead>\
+                    <tbody id="transactions-list">\
+                        <tr>\
+                            <td colspan="5" class="text-center py-8 text-gray-500">\
+                                No hay transacciones registradas\
+                            </td>\
+                        </tr>\
+                    </tbody>\
+                </table>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <!-- Estad\'edsticas Adicionales -->\
+    <div class="container mx-auto px-4 py-8">\
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">\
+            <div class="bg-white rounded-xl shadow-md p-6">\
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">
+\f1 \uc0\u55357 \u56520 
+\f0  Distribuci\'f3n por Categor\'edas</h3>\
+                <div class="h-64">\
+                    <canvas id="category-chart"></canvas>\
+                </div>\
+            </div>\
+            \
+            <div class="bg-white rounded-xl shadow-md p-6">\
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">
+\f1 \uc0\u55356 \u57263 
+\f0  Metas Mensuales</h3>\
+                <div class="space-y-4">\
+                    <div>\
+                        <div class="flex justify-between text-sm mb-1">\
+                            <span>Presupuesto mensual</span>\
+                            <span id="budget-progress">$0 / $0</span>\
+                        </div>\
+                        <div class="w-full bg-gray-200 rounded-full h-2">\
+                            <div class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>\
+                        </div>\
+                    </div>\
+                    <div>\
+                        <div class="flex justify-between text-sm mb-1">\
+                            <span>Ahorro mensual</span>\
+                            <span id="savings-progress">$0 / $0</span>\
+                        </div>\
+                        <div class="w-full bg-gray-200 rounded-full h-2">\
+                            <div class="bg-green-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>\
+                        </div>\
+                    </div>\
+                </div>\
+                <div class="mt-6">\
+                    <button onclick="setMonthlyGoals()" class="w-full bg-gray-100 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-200 transition duration-200">\
+                        Establecer Metas Mensuales\
+                    </button>\
+                </div>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <script>\
+        // Datos de la aplicaci\'f3n\
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || [];\
+        let currentTransactionType = 'ingreso';\
+        let financeChart = null;\
+        let categoryChart = null;\
+\
+        // Inicializaci\'f3n\
+        document.addEventListener('DOMContentLoaded', function() \{\
+            // Configurar fecha actual\
+            const now = new Date();\
+            document.getElementById('current-date').textContent = now.toLocaleDateString('es-ES', \{\
+                weekday: 'long',\
+                year: 'numeric',\
+                month: 'long',\
+                day: 'numeric'\
+            \});\
+            \
+            // Configurar fecha por defecto en el formulario\
+            document.getElementById('date').value = now.toISOString().split('T')[0];\
+            \
+            // Cargar transacciones\
+            loadTransactions();\
+            updateSummary();\
+            createCharts();\
+            \
+            // Configurar event listeners\
+            document.getElementById('transaction-form').addEventListener('submit', addTransaction);\
+            document.getElementById('filter-category').addEventListener('change', filterTransactions);\
+            document.getElementById('filter-type').addEventListener('change', filterTransactions);\
+            \
+            // Inicializar tipo de transacci\'f3n\
+            setTransactionType('ingreso');\
+        \});\
+\
+        function setTransactionType(type) \{\
+            currentTransactionType = type;\
+            const buttons = document.querySelectorAll('#transaction-form button');\
+            buttons.forEach(btn => btn.classList.remove('bg-blue-600', 'text-white'));\
+            \
+            const selectedBtn = Array.from(buttons).find(btn => \
+                btn.textContent.toLowerCase().includes(type)\
+            );\
+            \
+            if (selectedBtn) \{\
+                selectedBtn.classList.add('bg-blue-600', 'text-white');\
+            \}\
+        \}\
+\
+        function addTransaction(e) \{\
+            e.preventDefault();\
+            \
+            const category = document.getElementById('category').value;\
+            const description = document.getElementById('description').value;\
+            const amount = parseFloat(document.getElementById('amount').value);\
+            const date = document.getElementById('date').value;\
+            \
+            if (!category || !description || !amount || !date) \{\
+                alert('Por favor, completa todos los campos');\
+                return;\
+            \}\
+            \
+            const transaction = \{\
+                id: Date.now(),\
+                type: currentTransactionType,\
+                category,\
+                description,\
+                amount,\
+                date,\
+                timestamp: new Date().toISOString()\
+            \};\
+            \
+            transactions.push(transaction);\
+            saveTransactions();\
+            loadTransactions();\
+            updateSummary();\
+            createCharts();\
+            \
+            // Reset form\
+            document.getElementById('transaction-form').reset();\
+            document.getElementById('date').value = new Date().toISOString().split('T')[0];\
+        \}\
+\
+        function deleteTransaction(id) \{\
+            if (confirm('\'bfEst\'e1s seguro de que quieres eliminar esta transacci\'f3n?')) \{\
+                transactions = transactions.filter(t => t.id !== id);\
+                saveTransactions();\
+                loadTransactions();\
+                updateSummary();\
+                createCharts();\
+            \}\
+        \}\
+\
+        function saveTransactions() \{\
+            localStorage.setItem('transactions', JSON.stringify(transactions));\
+        \}\
+\
+        function loadTransactions() \{\
+            const list = document.getElementById('transactions-list');\
+            const filteredTransactions = filterTransactions();\
+            \
+            if (filteredTransactions.length === 0) \{\
+                list.innerHTML = `\
+                    <tr>\
+                        <td colspan="5" class="text-center py-8 text-gray-500">\
+                            No hay transacciones que coincidan con los filtros\
+                        </td>\
+                    </tr>\
+                `;\
+                return;\
+            \}\
+            \
+            list.innerHTML = filteredTransactions.map(transaction => `\
+                <tr class="transaction-item border-b border-gray-100 hover:bg-gray-50">\
+                    <td class="py-3 px-4 text-sm">$\{new Date(transaction.date).toLocaleDateString('es-ES')\}</td>\
+                    <td class="py-3 px-4 text-sm font-medium">$\{transaction.description\}</td>\
+                    <td class="py-3 px-4 text-sm">\
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium $\{\
+                            transaction.type === 'ingreso' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'\
+                        \}">\
+                            $\{getCategoryName(transaction.category)\}\
+                        </span>\
+                    </td>\
+                    <td class="py-3 px-4 text-sm text-right font-semibold $\{\
+                        transaction.type === 'ingreso' ? 'text-green-600' : 'text-red-600'\
+                    \}">\
+                        $\{transaction.type === 'ingreso' ? '+' : '-'\}$$\{transaction.amount.toFixed(2)\}\
+                    </td>\
+                    <td class="py-3 px-4 text-sm text-center">\
+                        <button onclick="deleteTransaction($\{transaction.id\})" class="text-red-500 hover:text-red-700">\
+                            <i class="fas fa-trash"></i>\
+                        </button>\
+                    </td>\
+                </tr>\
+            `).join('');\
+        \}\
+\
+        function filterTransactions() \{\
+            const categoryFilter = document.getElementById('filter-category').value;\
+            const typeFilter = document.getElementById('filter-type').value;\
+            \
+            let filtered = transactions;\
+            \
+            if (categoryFilter) \{\
+                filtered = filtered.filter(t => t.category === categoryFilter);\
+            \}\
+            \
+            if (typeFilter) \{\
+                filtered = filtered.filter(t => t.type === typeFilter);\
+            \}\
+            \
+            // Ordenar por fecha (m\'e1s reciente primero)\
+            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));\
+            \
+            return filtered;\
+        \}\
+\
+        function updateSummary() \{\
+            const totalIncome = transactions\
+                .filter(t => t.type === 'ingreso')\
+                .reduce((sum, t) => sum + t.amount, 0);\
+            \
+            const totalExpenses = transactions\
+                .filter(t => t.type === 'gasto')\
+                .reduce((sum, t) => sum + t.amount, 0);\
+            \
+            const totalBalance = totalIncome - totalExpenses;\
+            \
+            document.getElementById('total-income').textContent = `$$\{totalIncome.toFixed(2)\}`;\
+            document.getElementById('total-expenses').textContent = `$$\{totalExpenses.toFixed(2)\}`;\
+            document.getElementById('total-balance').textContent = `$$\{totalBalance.toFixed(2)\}`;\
+            \
+            // Actualizar progreso\
+            const ratio = totalIncome > 0 ? (totalExpenses / totalIncome) * 100 : 0;\
+            document.getElementById('progress-bar').style.width = `$\{Math.min(ratio, 100)\}%`;\
+            document.getElementById('ratio-text').textContent = `Ratio: $\{ratio.toFixed(1)\}%`;\
+            \
+            // Colores del progreso\
+            const progressBar = document.getElementById('progress-bar');\
+            if (ratio < 50) \{\
+                progressBar.className = 'bg-green-600 h-2 rounded-full transition-all duration-500';\
+            \} else if (ratio < 80) \{\
+                progressBar.className = 'bg-yellow-600 h-2 rounded-full transition-all duration-500';\
+            \} else \{\
+                progressBar.className = 'bg-red-600 h-2 rounded-full transition-all duration-500';\
+            \}\
+        \}\
+\
+        function createCharts() \{\
+            // Gr\'e1fico principal de ingresos vs gastos\
+            const ctx = document.getElementById('finance-chart').getContext('2d');\
+            if (financeChart) \{\
+                financeChart.destroy();\
+            \}\
+            \
+            const last6Months = getLast6Months();\
+            const monthlyData = calculateMonthlyData(last6Months);\
+            \
+            financeChart = new Chart(ctx, \{\
+                type: 'bar',\
+                data: \{\
+                    labels: last6Months.map(m => m.label),\
+                    datasets: [\
+                        \{\
+                            label: 'Ingresos',\
+                            data: monthlyData.income,\
+                            backgroundColor: 'rgba(34, 197, 94, 0.7)',\
+                            borderColor: 'rgba(34, 197, 94, 1)',\
+                            borderWidth: 1\
+                        \},\
+                        \{\
+                            label: 'Gastos',\
+                            data: monthlyData.expenses,\
+                            backgroundColor: 'rgba(239, 68, 68, 0.7)',\
+                            borderColor: 'rgba(239, 68, 68, 1)',\
+                            borderWidth: 1\
+                        \}\
+                    ]\
+                \},\
+                options: \{\
+                    responsive: true,\
+                    maintainAspectRatio: false,\
+                    scales: \{\
+                        y: \{\
+                            beginAtZero: true\
+                        \}\
+                    \}\
+                \}\
+            \});\
+            \
+            // Gr\'e1fico de categor\'edas\
+            const ctxCategory = document.getElementById('category-chart').getContext('2d');\
+            if (categoryChart) \{\
+                categoryChart.destroy();\
+            \}\
+            \
+            const categoryData = calculateCategoryData();\
+            \
+            categoryChart = new Chart(ctxCategory, \{\
+                type: 'doughnut',\
+                data: \{\
+                    labels: categoryData.labels,\
+                    datasets: [\{\
+                        data: categoryData.values,\
+                        backgroundColor: [\
+                            'rgba(34, 197, 94, 0.7)',\
+                            'rgba(59, 130, 246, 0.7)',\
+                            'rgba(249, 115, 22, 0.7)',\
+                            'rgba(139, 92, 246, 0.7)',\
+                            'rgba(236, 72, 153, 0.7)',\
+                            'rgba(16, 185, 129, 0.7)'\
+                        ]\
+                    \}]\
+                \},\
+                options: \{\
+                    responsive: true,\
+                    maintainAspectRatio: false\
+                \}\
+            \});\
+        \}\
+\
+        function getLast6Months() \{\
+            const months = [];\
+            const now = new Date();\
+            \
+            for (let i = 5; i >= 0; i--) \{\
+                const date = new Date(now.getFullYear(), now.getMonth() - i, 1);\
+                months.push(\{\
+                    year: date.getFullYear(),\
+                    month: date.getMonth(),\
+                    label: date.toLocaleDateString('es-ES', \{ month: 'short', year: 'numeric' \})\
+                \});\
+            \}\
+            \
+            return months;\
+        \}\
+\
+        function calculateMonthlyData(months) \{\
+            const income = [];\
+            const expenses = [];\
+            \
+            months.forEach(m => \{\
+                const monthIncome = transactions\
+                    .filter(t => t.type === 'ingreso' && \
+                           new Date(t.date).getFullYear() === m.year &&\
+                           new Date(t.date).getMonth() === m.month)\
+                    .reduce((sum, t) => sum + t.amount, 0);\
+                \
+                const monthExpenses = transactions\
+                    .filter(t => t.type === 'gasto' && \
+                           new Date(t.date).getFullYear() === m.year &&\
+                           new Date(t.date).getMonth() === m.month)\
+                    .reduce((sum, t) => sum + t.amount, 0);\
+                \
+                income.push(monthIncome);\
+                expenses.push(monthExpenses);\
+            \});\
+            \
+            return \{ income, expenses \};\
+        \}\
+\
+        function calculateCategoryData() \{\
+            const categories = \{\};\
+            \
+            transactions.forEach(t => \{\
+                if (t.type === 'gasto') \{\
+                    categories[t.category] = (categories[t.category] || 0) + t.amount;\
+                \}\
+            \});\
+            \
+            const sorted = Object.entries(categories)\
+                .sort(([,a], [,b]) => b - a)\
+                .slice(0, 6);\
+            \
+            return \{\
+                labels: sorted.map(([cat]) => getCategoryName(cat)),\
+                values: sorted.map(([,amount]) => amount)\
+            \};\
+        \}\
+\
+        function getCategoryName(category) \{\
+            const names = \{\
+                'salario': 'Salario',\
+                'freelance': 'Freelance',\
+                'inversiones': 'Inversiones',\
+                'otros_ingresos': 'Otros ingresos',\
+                'alimentacion': 'Alimentaci\'f3n',\
+                'transporte': 'Transporte',\
+                'vivienda': 'Vivienda',\
+                'entretenimiento': 'Entretenimiento',\
+                'salud': 'Salud',\
+                'educacion': 'Educaci\'f3n',\
+                'otros_gastos': 'Otros gastos'\
+            \};\
+            \
+            return names[category] || category;\
+        \}\
+\
+        function setMonthlyGoals() \{\
+            const budget = prompt('\'bfCu\'e1l es tu presupuesto mensual?');\
+            const savings = prompt('\'bfCu\'e1l es tu meta de ahorro mensual?');\
+            \
+            if (budget && savings) \{\
+                localStorage.setItem('monthlyBudget', budget);\
+                localStorage.setItem('monthlySavings', savings);\
+                updateGoalProgress();\
+            \}\
+        \}\
+\
+        function updateGoalProgress() \{\
+            const budget = parseFloat(localStorage.getItem('monthlyBudget')) || 0;\
+            const savings = parseFloat(localStorage.getItem('monthlySavings')) || 0;\
+            const currentExpenses = transactions\
+                .filter(t => t.type === 'gasto')\
+                .reduce((sum, t) => sum + t.amount, 0);\
+            \
+            const currentSavings = transactions\
+                .filter(t => t.type === 'ingreso')\
+                .reduce((sum, t) => sum + t.amount, 0) - currentExpenses;\
+            \
+            document.getElementById('budget-progress').textContent = `$$\{currentExpenses.toFixed(2)\} / $$\{budget.toFixed(2)\}`;\
+            document.getElementById('savings-progress').textContent = `$$\{Math.max(0, currentSavings).toFixed(2)\} / $$\{savings.toFixed(2)\}`;\
+            \
+            // Actualizar barras de progreso\
+            const budgetProgress = budget > 0 ? (currentExpenses / budget) * 100 : 0;\
+            const savingsProgress = savings > 0 ? (Math.max(0, currentSavings) / savings) * 100 : 0;\
+            \
+            document.querySelector('#budget-progress').previousElementSibling.querySelector('div').style.width = `$\{Math.min(budgetProgress, 100)\}%`;\
+            document.querySelector('#savings-progress').previousElementSibling.querySelector('div').style.width = `$\{Math.min(savingsProgress, 100)\}%`;\
+        \}\
+    </script>\
+</body>\
+</html>\
+\
+}
